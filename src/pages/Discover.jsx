@@ -513,7 +513,7 @@ const Discover = () => {
         }));
 
         setProjects(listWithWatchlist);
-        setTotalPages(result?.totalPages || 1);
+        setTotalPages(result?.pagination?.totalPages || result?.totalPages || 1);
       } catch {
         setProjects([]);
       } finally {
@@ -543,7 +543,7 @@ const Discover = () => {
 
         const list = result?.data || result || [];
         setBuilders(Array.isArray(list) ? list : []);
-        setBuildersTotalPages(result?.totalPages || 1);
+        setBuildersTotalPages(result?.pagination?.totalPages || result?.totalPages || 1);
 
         if (followingRes) {
           const fList = Array.isArray(followingRes?.data) ? followingRes.data : Array.isArray(followingRes) ? followingRes : [];
