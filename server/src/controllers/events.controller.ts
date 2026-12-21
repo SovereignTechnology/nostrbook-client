@@ -70,6 +70,8 @@ export async function listEvents(req: Request, res: Response): Promise<void> {
             category: category as string || '',
             upcoming: upcoming as string || '',
             isOfficial: isOfficial as string || '',
+            search: (search as string) || '',
+            isEndorsed: (isEndorsed as string) || '',
             page: page as string,
             limit: limit as string
         });
